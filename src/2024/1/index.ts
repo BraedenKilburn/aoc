@@ -1,4 +1,3 @@
-import { benchmark } from '../../benchmark';
 import partOne from './1';
 import partTwo from './2';
 import input from './input.txt';
@@ -16,30 +15,19 @@ const [leftList, rightList] = inputArray
     [[], []],
   );
 
-// Run benchmarks with 100 iterations each
-const partOneResults = benchmark<number>(
-  () => partOne(leftList, rightList),
-  100,
-);
-const partTwoResults = benchmark<number>(
-  () => partTwo(leftList, rightList),
-  100,
-);
+const start = performance.now();
 
-console.log('\n🎄 Results:');
-console.log(`Part One: ${partOneResults.result}`);
-console.log(`Part Two: ${partTwoResults.result}`);
+const one = partOne(leftList, rightList);
 
-console.log('\n⚡ Performance:');
-console.log(`Part One: ${partOneResults.executionTime}ms (avg)`);
-console.log(`Part Two: ${partTwoResults.executionTime}ms (avg)`);
+const lap = performance.now();
 
-if (partOneResults.memoryUsed && partTwoResults.memoryUsed) {
-  console.log('\n💾 Memory Usage:');
-  console.log(
-    `Part One: ${(partOneResults.memoryUsed / 1024 / 1024).toFixed(2)}MB`,
-  );
-  console.log(
-    `Part Two: ${(partTwoResults.memoryUsed / 1024 / 1024).toFixed(2)}MB`,
-  );
-}
+const two = partTwo(leftList, rightList);
+
+const end = performance.now();
+
+console.log(`🎄 Part One: ${one}`);
+console.log(`🎄 Part Two: ${two}`);
+
+console.log(`⏰ The script took ${end - start}ms to run.`);
+console.log(`⏰ Part one took ${lap - start}ms to run.`);
+console.log(`⏰ Part two took ${end - lap}ms to run.`);
