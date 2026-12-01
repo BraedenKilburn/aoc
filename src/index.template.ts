@@ -1,7 +1,8 @@
 import partOne from './1';
 import partTwo from './2';
 
-// With Bun, text files can be imported as strings
+// With Bun, text files can be imported as strings.
+// Start with the example, then switch to your real input.
 import input from './example.txt';
 // import input from './input.txt';
 
