@@ -13,6 +13,8 @@ Each day contains:
 - `1.ts` - Solution for Part One
 - `2.ts` - Solution for Part Two
 - `index.ts` - Entry point that runs both parts with benchmarking
+- `parse.ts` - Turns the raw input into what both parts need (newer days)
+- `index.test.ts` - Checks both parts against the example answers (newer days)
 - `input.txt` - Puzzle input (gitignored, per the [AoC about page](https://adventofcode.com/about))
 - `example.txt` - Example input (if used)
 
@@ -62,7 +64,8 @@ bun run aoc:watch <year> <day>
 ### Checks
 
 ```bash
-bun run check     # typecheck, lint (Oxlint), and format check (Oxfmt); CI runs this
+bun run check     # typecheck, lint (Oxlint), format check (Oxfmt), and tests; CI runs this
+bun test src/2026/1  # run one day's example tests
 bun run format    # format everything
 bun run lint:fix  # apply automatic lint fixes
 ```
