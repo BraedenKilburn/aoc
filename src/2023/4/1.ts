@@ -8,9 +8,9 @@ export default function partOne(cards: string[]): number {
 
     if (!winningNumbers || !myNumbers) return totalPoints;
 
-    const cardPoints = winningNumbers.reduce((cardPoints, winningNumber) => {
-      if (!myNumbers.includes(winningNumber)) return cardPoints;
-      return cardPoints ? cardPoints * 2 : 1;
+    const cardPoints = winningNumbers.reduce((points, winningNumber) => {
+      if (!myNumbers.includes(winningNumber)) return points;
+      return points ? points * 2 : 1;
     }, 0);
 
     return totalPoints + cardPoints;

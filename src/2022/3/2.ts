@@ -17,6 +17,7 @@ export default function partTwo(rucksacks: string[]): number {
         return elf0[i];
       }
     }
+    return undefined;
   });
 
   return commonCharacters.reduce((sum, character) => {

@@ -28,10 +28,10 @@ function lowestLocation(inputArray: string[], pairs: number[][]): number {
     locationMap,
   ] = getMaps(inputArray.slice(1));
 
-  let lowestLocation = Infinity;
+  let lowest = Infinity;
   let location = 0;
 
-  while (lowestLocation === Infinity) {
+  while (lowest === Infinity) {
     const humidity = findMapping(locationMap, location);
     const temperature = findMapping(humidityMap, humidity);
     const light = findMapping(temperatureMap, temperature);
@@ -40,11 +40,11 @@ function lowestLocation(inputArray: string[], pairs: number[][]): number {
     const soil = findMapping(fertilizerMap, fertilizer);
     const seed = findMapping(soilMap, soil);
 
-    if (validSeed(seed, pairs)) lowestLocation = location;
+    if (validSeed(seed, pairs)) lowest = location;
     else location++;
   }
 
-  return lowestLocation;
+  return lowest;
 }
 
 export default function partTwo(inputArray: string[]): number {

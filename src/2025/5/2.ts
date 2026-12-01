@@ -9,7 +9,7 @@ export default function partTwo(freshIngredientsRanges: string[]): number {
       const [min, max] = range.split('-').map(Number);
       return { min, max };
     })
-    .sort((a, b) => a.min - b.min);
+    .toSorted((a, b) => a.min - b.min);
 
   const merged: Array<IdRange> = [];
 

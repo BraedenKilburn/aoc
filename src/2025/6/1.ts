@@ -9,7 +9,7 @@ export default function partOne(inputArray: string[][]): number {
 
     const result =
       operation === '+'
-        ? columnValues.reduce((sum, value) => sum + value, 0)
+        ? columnValues.reduce((total, value) => total + value, 0)
         : columnValues.reduce((product, value) => product * value, 1);
 
     return sum + result;

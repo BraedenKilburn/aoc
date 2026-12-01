@@ -27,7 +27,7 @@ export default function partOne(schematic: string[]): number {
     return (
       acc +
       [...line.matchAll(digitRegex)]
-        .map((match) => ({ digit: match[0], matchIndex: match.index! }))
+        .map((match) => ({ digit: match[0], matchIndex: match.index }))
         .filter(({ digit, matchIndex }) => {
           const surroundingString = getSurroundingString(
             line,

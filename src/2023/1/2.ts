@@ -22,7 +22,7 @@ function findWords(input: string) {
     }
   }
 
-  return matches.sort((a, b) => a.pos - b.pos);
+  return matches.toSorted((a, b) => a.pos - b.pos);
 }
 
 export default function partTwo(inputArray: string[]): number {
