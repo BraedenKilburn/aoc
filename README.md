@@ -30,8 +30,9 @@ Then fill in `.env` (Bun loads it automatically):
 4. **Solve against the example** until the tests pass:
 
    ```bash
-   bun test src/2026/1          # each test stays skipped until its answer is filled in
-   bun run aoc:watch 1          # re-runs on every save
+   bun test src/2026/1            # each test stays skipped until its answer is filled in
+   bun run test:watch src/2026/1  # same, re-running on every save
+   bun run aoc:watch 1            # runs the solution on every save
    ```
 
 5. **Run on your real input**: in `index.ts`, switch the import from `./example.txt` to `./input.txt`, then:
@@ -50,6 +51,7 @@ Then fill in `.env` (Bun loads it automatically):
 | `bun run aoc:watch [year] <day>`                | Same, re-running on every save                                          |
 | `bun run aoc:generate --day <day> [--year <y>]` | Scaffold a day and fetch its input                                      |
 | `bun test [path]`                               | Run example tests, e.g. `bun test src/2026/1`                           |
+| `bun run test:watch [path]`                     | Same, re-running on every save                                          |
 | `bun run check`                                 | Typecheck, lint (Oxlint), format check (Oxfmt), and tests; CI runs this |
 | `bun run format`                                | Format everything                                                       |
 | `bun run lint:fix`                              | Apply automatic lint fixes                                              |
